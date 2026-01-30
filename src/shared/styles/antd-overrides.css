@@ -1,0 +1,603 @@
+/**
+ * Ghost QC - Ant Design Overrides
+ * Version: 1.0
+ *
+ * This file customizes Ant Design components to match the Ghost QC Design System.
+ * These styles override default Ant Design styles while maintaining compatibility.
+ */
+
+/* ==========================================================================
+   GENERAL ANT DESIGN OVERRIDES
+   ========================================================================== */
+
+/* Apply design system colors to Ant Design */
+.ant-btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.ant-btn-primary:active {
+  background-color: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.ant-btn {
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-base);
+  transition: all var(--transition-fast) var(--ease-out);
+}
+
+.ant-btn-lg {
+  height: 40px;
+  padding: 6px 20px;
+  font-size: var(--font-size-lg);
+}
+
+.ant-btn-sm {
+  height: 24px;
+  padding: 0 8px;
+  font-size: var(--font-size-sm);
+}
+
+.ant-btn-dangerous.ant-btn-primary {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.ant-btn-dangerous.ant-btn-primary:hover,
+.ant-btn-dangerous.ant-btn-primary:focus {
+  background-color: var(--color-error-hover);
+  border-color: var(--color-error-hover);
+}
+
+.ant-btn-dangerous.ant-btn-primary:active {
+  background-color: var(--color-error-active);
+  border-color: var(--color-error-active);
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+
+.ant-table {
+  background-color: var(--bg-container);
+  border-radius: var(--radius-lg);
+}
+
+.ant-table-thead > tr > th {
+  background-color: var(--bg-layout);
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+  border-bottom: 1px solid var(--border-base);
+  padding: var(--space-4) var(--space-4);
+}
+
+.ant-table-tbody > tr > td {
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: var(--bg-hover);
+}
+
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background-color: var(--color-primary-light);
+}
+
+/* Table pagination */
+.ant-table-pagination.ant-pagination {
+  margin: var(--space-4) 0;
+}
+
+/* Table filters */
+.ant-table-filter-trigger {
+  color: var(--text-tertiary);
+}
+
+.ant-table-filter-trigger:hover {
+  color: var(--text-secondary);
+}
+
+.ant-table-filter-trigger.active {
+  color: var(--color-primary);
+}
+
+/* Empty state */
+.ant-table-placeholder {
+  padding: var(--space-16) 0;
+}
+
+/* ==========================================================================
+   FORMS
+   ========================================================================== */
+
+.ant-form-item {
+  margin-bottom: var(--space-6);
+}
+
+.ant-form-item-label > label {
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+.ant-form-item-label > label.ant-form-item-required::before {
+  color: var(--color-error);
+}
+
+/* Input fields */
+.ant-input,
+.ant-input-number,
+.ant-picker,
+.ant-select-selector {
+  border-radius: var(--radius-base);
+  border-color: var(--border-base);
+  transition: all var(--transition-fast) var(--ease-out);
+}
+
+.ant-input:hover,
+.ant-input-number:hover,
+.ant-picker:hover,
+.ant-select:hover .ant-select-selector {
+  border-color: var(--color-primary-hover);
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-number:focus,
+.ant-input-number-focused,
+.ant-picker-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-light);
+}
+
+/* Error states */
+.ant-form-item-has-error .ant-input,
+.ant-form-item-has-error .ant-input-number,
+.ant-form-item-has-error .ant-picker,
+.ant-form-item-has-error .ant-select-selector {
+  border-color: var(--color-error);
+}
+
+.ant-form-item-has-error .ant-input:focus,
+.ant-form-item-has-error .ant-input-focused,
+.ant-form-item-has-error .ant-input-number:focus,
+.ant-form-item-has-error .ant-picker-focused,
+.ant-form-item-has-error .ant-select-focused .ant-select-selector {
+  box-shadow: 0 0 0 2px var(--color-error-bg);
+}
+
+.ant-form-item-explain-error {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-1);
+}
+
+/* Textarea */
+.ant-input-textarea {
+  border-radius: var(--radius-base);
+}
+
+/* Select dropdown */
+.ant-select-dropdown {
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-lg);
+}
+
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: var(--color-primary-light);
+}
+
+.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background-color: var(--bg-hover);
+}
+
+/* Checkbox & Radio */
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ant-radio-checked .ant-radio-inner {
+  border-color: var(--color-primary);
+}
+
+.ant-radio-checked .ant-radio-inner::after {
+  background-color: var(--color-primary);
+}
+
+/* Switch */
+.ant-switch-checked {
+  background-color: var(--color-primary);
+}
+
+/* Upload */
+.ant-upload.ant-upload-drag {
+  border-color: var(--border-base);
+  border-radius: var(--radius-lg);
+}
+
+.ant-upload.ant-upload-drag:hover {
+  border-color: var(--color-primary);
+}
+
+.ant-upload.ant-upload-drag.ant-upload-drag-hover {
+  border-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   CARDS
+   ========================================================================== */
+
+.ant-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-light);
+}
+
+.ant-card-head {
+  border-bottom-color: var(--border-light);
+  padding: var(--space-4) var(--space-6);
+}
+
+.ant-card-head-title {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.ant-card-body {
+  padding: var(--space-6);
+}
+
+.ant-card-hoverable:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+
+/* ==========================================================================
+   MODALS
+   ========================================================================== */
+
+.ant-modal-content {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+}
+
+.ant-modal-header {
+  border-bottom-color: var(--border-light);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: var(--space-4) var(--space-6);
+}
+
+.ant-modal-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.ant-modal-body {
+  padding: var(--space-6);
+}
+
+.ant-modal-footer {
+  border-top-color: var(--border-light);
+  padding: var(--space-4) var(--space-6);
+}
+
+.ant-modal-close {
+  color: var(--text-tertiary);
+}
+
+.ant-modal-close:hover {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   DRAWERS
+   ========================================================================== */
+
+.ant-drawer-content {
+  background-color: var(--bg-container);
+}
+
+.ant-drawer-header {
+  border-bottom-color: var(--border-light);
+  padding: var(--space-4) var(--space-6);
+}
+
+.ant-drawer-title {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.ant-drawer-body {
+  padding: var(--space-6);
+}
+
+.ant-drawer-footer {
+  border-top-color: var(--border-light);
+  padding: var(--space-4) var(--space-6);
+}
+
+/* ==========================================================================
+   TABS
+   ========================================================================== */
+
+.ant-tabs-nav {
+  margin-bottom: var(--space-4);
+}
+
+.ant-tabs-tab {
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-secondary);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast) var(--ease-out);
+}
+
+.ant-tabs-tab:hover {
+  color: var(--color-primary-hover);
+}
+
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ant-tabs-ink-bar {
+  background-color: var(--color-primary);
+}
+
+/* ==========================================================================
+   BADGES & TAGS
+   ========================================================================== */
+
+.ant-badge-status-success {
+  background-color: var(--status-passed);
+}
+
+.ant-badge-status-error {
+  background-color: var(--status-failed);
+}
+
+.ant-badge-status-warning {
+  background-color: var(--status-pending);
+}
+
+.ant-badge-status-processing {
+  background-color: var(--status-running);
+}
+
+.ant-badge-status-default {
+  background-color: var(--status-skipped);
+}
+
+.ant-tag {
+  border-radius: var(--radius-base);
+  padding: 2px var(--space-2);
+  font-size: var(--font-size-sm);
+  border-width: 0;
+}
+
+.ant-tag-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-active);
+}
+
+.ant-tag-error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-active);
+}
+
+.ant-tag-warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-active);
+}
+
+.ant-tag-processing {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-active);
+}
+
+/* ==========================================================================
+   ALERTS & MESSAGES
+   ========================================================================== */
+
+.ant-alert {
+  border-radius: var(--radius-base);
+  padding: var(--space-3) var(--space-4);
+}
+
+.ant-alert-success {
+  background-color: var(--color-success-bg);
+  border-color: var(--color-success-border);
+}
+
+.ant-alert-error {
+  background-color: var(--color-error-bg);
+  border-color: var(--color-error-border);
+}
+
+.ant-alert-warning {
+  background-color: var(--color-warning-bg);
+  border-color: var(--color-warning-border);
+}
+
+.ant-alert-info {
+  background-color: var(--color-info-bg);
+  border-color: var(--color-info-border);
+}
+
+.ant-message-notice-content {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* ==========================================================================
+   PAGINATION
+   ========================================================================== */
+
+.ant-pagination-item {
+  border-radius: var(--radius-base);
+  border-color: var(--border-base);
+}
+
+.ant-pagination-item:hover {
+  border-color: var(--color-primary);
+}
+
+.ant-pagination-item-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ant-pagination-item-active a {
+  color: var(--text-inverse);
+}
+
+/* ==========================================================================
+   BREADCRUMBS
+   ========================================================================== */
+
+.ant-breadcrumb {
+  font-size: var(--font-size-base);
+}
+
+.ant-breadcrumb-link {
+  color: var(--text-secondary);
+}
+
+.ant-breadcrumb-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.ant-breadcrumb-separator {
+  color: var(--text-tertiary);
+}
+
+/* ==========================================================================
+   DROPDOWN & MENUS
+   ========================================================================== */
+
+.ant-dropdown {
+  border-radius: var(--radius-base);
+  box-shadow: var(--shadow-lg);
+}
+
+.ant-dropdown-menu {
+  border-radius: var(--radius-base);
+  padding: var(--space-1);
+}
+
+.ant-dropdown-menu-item {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.ant-dropdown-menu-item:hover {
+  background-color: var(--bg-hover);
+}
+
+.ant-menu-item-selected {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   TOOLTIPS & POPOVERS
+   ========================================================================== */
+
+.ant-tooltip-inner {
+  background-color: rgba(0, 0, 0, 0.85);
+  border-radius: var(--radius-base);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.ant-popover-inner {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.ant-popover-title {
+  border-bottom-color: var(--border-light);
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ant-popover-inner-content {
+  padding: var(--space-4);
+}
+
+/* ==========================================================================
+   LOADING & PROGRESS
+   ========================================================================== */
+
+.ant-spin-dot-item {
+  background-color: var(--color-primary);
+}
+
+.ant-progress-bg {
+  background-color: var(--color-primary);
+}
+
+.ant-progress-success-bg {
+  background-color: var(--color-success);
+}
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+
+.ant-layout {
+  background-color: var(--bg-layout);
+}
+
+.ant-layout-header {
+  background-color: var(--bg-container);
+  border-bottom: 1px solid var(--border-light);
+  padding: 0 var(--space-6);
+  height: var(--header-height);
+  line-height: var(--header-height);
+}
+
+.ant-layout-sider {
+  background-color: var(--bg-container);
+  border-right: 1px solid var(--border-light);
+}
+
+.ant-layout-content {
+  padding: var(--space-6);
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* ==========================================================================
+   EMPTY STATE
+   ========================================================================== */
+
+.ant-empty {
+  padding: var(--space-16) 0;
+}
+
+.ant-empty-image {
+  height: 80px;
+  margin-bottom: var(--space-4);
+}
+
+.ant-empty-description {
+  color: var(--text-secondary);
+  font-size: var(--font-size-base);
+}

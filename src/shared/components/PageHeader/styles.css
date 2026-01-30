@@ -1,0 +1,113 @@
+/**
+ * PageHeader Premium Styles
+ * Matches the dashboard premium aesthetic
+ */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--premium-space-lg, 16px);
+  padding-bottom: var(--premium-space-md, 12px);
+  border-bottom: 1px solid var(--premium-border-light, #f0f0f0);
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--premium-space-lg, 16px);
+  flex: 1;
+}
+
+.page-header-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: auto;
+  padding: 6px 12px;
+  border-radius: var(--premium-radius-md, 6px);
+  border: 1px solid var(--premium-border, #e5e7eb);
+  background: var(--premium-bg-card, #ffffff);
+  color: var(--premium-text-secondary, #6b7280);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.page-header-back-btn:hover {
+  border-color: var(--premium-accent-blue, #3b82f6);
+  color: var(--premium-accent-blue, #3b82f6);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.page-header-title-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--premium-space-xs, 4px);
+}
+
+.page-header-title {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: var(--premium-text-primary, #1a1a2e) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.3 !important;
+}
+
+.page-header-subtitle {
+  font-size: 13px;
+  color: var(--premium-text-muted, #9ca3af);
+}
+
+.page-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--premium-space-sm, 8px);
+}
+
+/* Compact variant */
+.page-header-compact {
+  margin-bottom: var(--premium-space-md, 12px);
+  padding-bottom: var(--premium-space-sm, 8px);
+}
+
+.page-header-compact .page-header-title {
+  font-size: 18px !important;
+}
+
+/* No border variant */
+.page-header-no-border {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--premium-space-md, 12px);
+  }
+
+  .page-header-title-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--premium-space-xs, 4px);
+  }
+
+  .page-header-right {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header-title {
+    font-size: 18px !important;
+  }
+}

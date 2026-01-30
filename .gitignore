@@ -1,0 +1,71 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pnpm-lock.yaml
+lerna-debug.log*
+
+# Dependencies
+node_modules
+package-lock.json
+
+# Build outputs
+dist
+dist-ssr
+build
+*.tsbuildinfo
+*.local
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+.AppleDouble
+.LSOverride
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+Thumbs.db
+*~
+
+# Testing
+coverage
+.nyc_output
+.jest-cache
+
+# Cache
+.cache
+.parcel-cache
+.turbo
+.eslintcache
+
+# OS specific
+.DS_Store
+*.pem
+
+# IDE
+.vscode
+.idea
+*.iml
+
+# Misc
+nul
+
+# Documentation
+docs/

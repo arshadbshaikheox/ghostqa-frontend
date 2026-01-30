@@ -1,0 +1,452 @@
+/**
+ * Light Theme Water Ripple Loader - Complete Styling
+ * 
+ * Premium light-themed loader with:
+ * - Soft gradient backgrounds (white → light blue → light cyan)
+ * - Pastel color palette (sky blue, aqua, lavender hints)
+ * - Subtle, elegant water ripple effects
+ * - Clean, minimal, modern aesthetic
+ * - Smooth animations and transitions
+ * 
+ * Designed for bright, premium applications with minimalist UI
+ */
+
+/* ============================================
+   Light Theme Water Ripple Loader - Main
+   ============================================ */
+
+.light-ripple-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Soft gradient: white → light blue → light cyan */
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f0f9ff 20%,
+    #e0f7ff 40%,
+    #cffafe 60%,
+    #f0f9ff 80%,
+    #ffffff 100%
+  );
+  background-size: 400% 400%;
+  animation: lightGradientShift 20s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes lightGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================
+   Canvas - Light Water Ripple Animation
+   ============================================ */
+
+.light-ripple-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ============================================
+   Content Layer - Centered on canvas
+   ============================================ */
+
+.light-ripple-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  max-width: 600px;
+  animation: lightContentFadeIn 1s ease-out;
+}
+
+@keyframes lightContentFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ============================================
+   Central AI Icon - Light Glow Effect
+   ============================================ */
+
+.light-ripple-ai-icon {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle multi-layered glow - light colors */
+.light-ai-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(126, 234, 255, 0.15),
+    rgba(94, 234, 212, 0.08),
+    transparent
+  );
+  box-shadow:
+    0 0 50px rgba(126, 234, 255, 0.3),
+    0 0 100px rgba(94, 234, 212, 0.15),
+    inset 0 0 40px rgba(165, 243, 252, 0.1);
+  animation: lightAiGlowPulse 4s ease-in-out infinite;
+}
+
+@keyframes lightAiGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 50px rgba(126, 234, 255, 0.3),
+      0 0 100px rgba(94, 234, 212, 0.15),
+      inset 0 0 40px rgba(165, 243, 252, 0.1);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow:
+      0 0 70px rgba(126, 234, 255, 0.45),
+      0 0 140px rgba(94, 234, 212, 0.25),
+      inset 0 0 50px rgba(165, 243, 252, 0.15);
+    transform: scale(1.04);
+  }
+}
+
+/* Central icon element */
+.light-ai-center {
+  position: relative;
+  z-index: 2;
+  font-size: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lightAiIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes lightAiIconFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.05);
+  }
+}
+
+/* ============================================
+   Loader Title
+   ============================================ */
+
+.light-ripple-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #0f766e;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.01em;
+  animation: lightTitleGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes lightTitleGlow {
+  0%, 100% {
+    color: #0f766e;
+    text-shadow: 0 0 10px rgba(126, 234, 255, 0.2);
+  }
+  50% {
+    color: #06b6d4;
+    text-shadow: 0 0 20px rgba(126, 234, 255, 0.4);
+  }
+}
+
+/* ============================================
+   Workflow Steps Display
+   ============================================ */
+
+.light-workflow-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.light-workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.light-workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(126, 234, 255, 0.2);
+  transition: all 0.4s ease;
+  opacity: 0.5;
+}
+
+.light-workflow-step.active {
+  background: rgba(126, 234, 255, 0.15);
+  border-color: rgba(126, 234, 255, 0.4);
+  opacity: 1;
+  box-shadow: 0 4px 12px rgba(126, 234, 255, 0.15);
+}
+
+.light-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: all 0.4s ease;
+}
+
+.light-workflow-step.active .light-step-dot {
+  background: #06b6d4;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+  width: 10px;
+  height: 10px;
+}
+
+.light-step-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  transition: color 0.4s ease;
+}
+
+.light-workflow-step.active .light-step-text {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+/* ============================================
+   Rotating Status Message
+   ============================================ */
+
+.light-ripple-status {
+  font-size: 16px;
+  color: #475569;
+  margin: 0;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  min-height: 24px;
+  line-height: 1.5;
+}
+
+.light-status-text {
+  display: inline-block;
+  animation: lightStatusRotate 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+@keyframes lightStatusRotate {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  65% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Progress Bar - Subtle Indicator
+   ============================================ */
+
+.light-ripple-progress {
+  width: 100%;
+  max-width: 300px;
+  height: 4px;
+  background: rgba(126, 234, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.light-progress-bar {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(126, 234, 255, 0.6) 25%,
+    rgba(94, 234, 212, 0.8) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: lightProgressFlow 3s ease-in-out infinite;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(126, 234, 255, 0.4);
+}
+
+@keyframes lightProgressFlow {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* ============================================
+   Accessibility - Reduced Motion Support
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .light-ripple-overlay,
+  .light-ripple-title,
+  .light-ai-glow,
+  .light-ai-center,
+  .light-status-text,
+  .light-ripple-content,
+  .light-progress-bar,
+  .light-workflow-step {
+    animation: none !important;
+  }
+
+  .light-ripple-overlay {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #cffafe 100%);
+  }
+
+  .light-workflow-step.active {
+    background: rgba(126, 234, 255, 0.15);
+  }
+}
+
+/* ============================================
+   Responsive Design - Tablet
+   ============================================ */
+
+@media (max-width: 768px) {
+  .light-ripple-title {
+    font-size: 26px;
+  }
+
+  .light-ripple-ai-icon {
+    width: 110px;
+    height: 110px;
+  }
+
+  .light-ai-center {
+    font-size: 56px;
+  }
+
+  .light-ripple-content {
+    gap: 36px;
+    padding: 0 20px;
+  }
+
+  .light-workflow-steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .light-ripple-status {
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   Responsive Design - Mobile
+   ============================================ */
+
+@media (max-width: 480px) {
+  .light-ripple-title {
+    font-size: 22px;
+  }
+
+  .light-ripple-ai-icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .light-ai-center {
+    font-size: 44px;
+  }
+
+  .light-ripple-content {
+    gap: 28px;
+    padding: 0 16px;
+  }
+
+  .light-workflow-steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .light-workflow-step {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .light-step-text {
+    font-size: 12px;
+  }
+
+  .light-ripple-status {
+    font-size: 13px;
+  }
+
+  .light-ripple-progress {
+    max-width: 250px;
+  }
+}
+
+/* ============================================
+   Print Media - Hide Loader
+   ============================================ */
+
+@media print {
+  .light-ripple-overlay {
+    display: none;
+  }
+}

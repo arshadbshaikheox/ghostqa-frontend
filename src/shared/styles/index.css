@@ -1,0 +1,25 @@
+/**
+ * Ghost QC - Main Stylesheet Index
+ * Version: 1.0
+ *
+ * Import this file in your main application entry point (e.g., main.tsx or App.tsx)
+ * to apply all Ghost QC design system styles.
+ *
+ * Usage:
+ *   import '@/shared/styles/index.css';
+ */
+
+/* 1. CSS Variables (Design Tokens) - Must be imported first */
+@import './variables.css';
+
+/* 2. Global Styles & Reset */
+@import './global.css';
+
+/* 3. Ant Design Overrides */
+@import './antd-overrides.css';
+
+/* 4. Utility Classes */
+@import './utilities.css';
+
+/* 5. Premium Design System */
+@import './premium.css';

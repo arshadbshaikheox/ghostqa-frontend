@@ -1,0 +1,384 @@
+/**
+ * Water Ripple Loader - Comprehensive Styling
+ * 
+ * Features:
+ * - Full-screen overlay with gradient background
+ * - Canvas-based water ripple animation
+ * - Glowing AI central icon
+ * - Rotating status messages with smooth transitions
+ * - Animated loading dots
+ * - Accessibility: respects prefers-reduced-motion
+ */
+
+/* ============================================
+   Water Ripple Loader - Main Container
+   ============================================ */
+
+.water-ripple-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1a3a52 25%,
+    #0d47a1 50%,
+    #1a237e 75%,
+    #0f172a 100%
+  );
+  background-size: 400% 400%;
+  animation: rippleGradientShift 12s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes rippleGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================
+   Canvas - Water Ripple Animation
+   ============================================ */
+
+.water-ripple-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ============================================
+   Content Layer - Centered on top of canvas
+   ============================================ */
+
+.water-ripple-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 500px;
+  animation: contentFadeIn 0.8s ease-out;
+}
+
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ============================================
+   Central AI Icon - Glowing Element
+   ============================================ */
+
+.ripple-ai-icon {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background glow effect - multiple layers */
+.ai-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.4), transparent);
+  box-shadow: 
+    0 0 40px rgba(6, 182, 212, 0.6),
+    0 0 80px rgba(59, 130, 246, 0.4),
+    inset 0 0 40px rgba(168, 85, 247, 0.2);
+  animation: aiGlowPulse 3s ease-in-out infinite;
+}
+
+@keyframes aiGlowPulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 40px rgba(6, 182, 212, 0.6),
+      0 0 80px rgba(59, 130, 246, 0.4),
+      inset 0 0 40px rgba(168, 85, 247, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 
+      0 0 60px rgba(6, 182, 212, 0.8),
+      0 0 120px rgba(59, 130, 246, 0.6),
+      inset 0 0 60px rgba(168, 85, 247, 0.3);
+    transform: scale(1.05);
+  }
+}
+
+/* Central icon element */
+.ai-center {
+  position: relative;
+  z-index: 2;
+  font-size: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: aiIconBounce 2s ease-in-out infinite;
+}
+
+@keyframes aiIconBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.1);
+  }
+}
+
+/* ============================================
+   Loader Title
+   ============================================ */
+
+.ripple-loader-title {
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 50%, #06d6ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  text-align: center;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+  animation: titleGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.4));
+    transform: scaleY(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(6, 182, 212, 0.7));
+    transform: scaleY(1.02);
+  }
+}
+
+/* ============================================
+   Rotating Status Message
+   ============================================ */
+
+.ripple-status-container {
+  width: 100%;
+  text-align: center;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ripple-status-message {
+  font-size: 16px;
+  color: rgba(226, 232, 240, 0.9);
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  min-height: 24px;
+  line-height: 1.5;
+}
+
+.ripple-status-text {
+  display: inline-block;
+  animation: statusTextRotate 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+@keyframes statusTextRotate {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  60% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Animated Loading Dots
+   ============================================ */
+
+.ripple-loader-dots {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  height: 16px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #06b6d4, #06d6ff);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+  animation: dotBounce 1.4s ease-in-out infinite;
+}
+
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% {
+    opacity: 0.6;
+    transform: scale(0.8) translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1) translateY(-8px);
+  }
+}
+
+/* ============================================
+   Subtitle Text
+   ============================================ */
+
+.ripple-loader-subtitle {
+  font-size: 12px;
+  color: rgba(148, 163, 184, 0.8);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  animation: subtitleFade 4s ease-in-out infinite;
+}
+
+@keyframes subtitleFade {
+  0%, 10% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  90%, 100% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================
+   Accessibility - Respect prefers-reduced-motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .water-ripple-overlay,
+  .ripple-loader-title,
+  .ai-glow,
+  .ai-center,
+  .ripple-status-text,
+  .dot,
+  .ripple-loader-subtitle,
+  .water-ripple-content {
+    animation: none !important;
+  }
+
+  .water-ripple-overlay {
+    background: linear-gradient(135deg, #0f172a 0%, #1a3a52 100%);
+  }
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+
+@media (max-width: 768px) {
+  .ripple-loader-title {
+    font-size: 28px;
+  }
+
+  .ripple-status-message {
+    font-size: 14px;
+  }
+
+  .ripple-ai-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .ai-center {
+    font-size: 48px;
+  }
+
+  .water-ripple-content {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ripple-loader-title {
+    font-size: 24px;
+  }
+
+  .ripple-status-message {
+    font-size: 13px;
+  }
+
+  .ripple-ai-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .ai-center {
+    font-size: 40px;
+  }
+
+  .water-ripple-content {
+    gap: 25px;
+    padding: 0 20px;
+  }
+}

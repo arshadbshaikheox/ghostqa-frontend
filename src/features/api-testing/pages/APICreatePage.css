@@ -1,0 +1,861 @@
+/**
+ * Postman-like CSS Styles for API Create Page
+ * Color scheme and design inspired by Postman API Client
+ */
+
+/* ============================================
+   CSS Variables - Postman Color Theme
+   ============================================ */
+:root {
+  /* Background Colors */
+  --postman-bg-primary: #1c1c1c;
+  --postman-bg-secondary: #252525;
+  --postman-bg-tertiary: #2d2d2d;
+  --postman-bg-hover: #3a3a3a;
+  --postman-bg-light: #f5f5f5;
+  --postman-bg-input: #ffffff;
+
+  /* Text Colors */
+  --postman-text-primary: #ffffff;
+  --postman-text-secondary: #8b8b8b;
+  --postman-text-muted: #6b6b6b;
+  --postman-text-dark: #212121;
+
+  /* Accent Colors */
+  --postman-orange: #ff6c37;
+  --postman-orange-hover: #ff5722;
+  --postman-blue: #1890ff;
+  --postman-green: #00c853;
+  --postman-red: #ff5252;
+  --postman-yellow: #ffc107;
+  --postman-purple: #7c4dff;
+  --postman-cyan: #00bcd4;
+
+  /* HTTP Method Colors */
+  --method-get: #73c41d;
+  --method-post: #ffca28;
+  --method-put: #0d96f2;
+  --method-patch: #9c27b0;
+  --method-delete: #f44336;
+  --method-head: #26a69a;
+  --method-options: #e91e63;
+
+  /* Border Colors */
+  --postman-border: #404040;
+  --postman-border-light: #e0e0e0;
+
+  /* Shadow */
+  --postman-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --postman-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   Page Container
+   ============================================ */
+.api-create-page {
+  padding: 0;
+  background: var(--postman-bg-light);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.api-create-content {
+  padding: 16px 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   Page Header
+   ============================================ */
+.api-page-header {
+  background: #ffffff;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--postman-border-light);
+  margin-bottom: 0;
+}
+
+.api-page-header .ant-typography {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   Request Card - Main Container
+   ============================================ */
+.request-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: var(--postman-shadow-sm);
+  border: 1px solid var(--postman-border-light);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.request-card .ant-card-body {
+  padding: 0;
+}
+
+/* ============================================
+   URL Bar Section
+   ============================================ */
+.url-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--postman-border-light);
+}
+
+/* Method Selector */
+.method-selector {
+  min-width: 110px;
+}
+
+.method-selector .ant-select-selector {
+  border-radius: 4px 0 0 4px !important;
+  border-right: none !important;
+  height: 40px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  background: #fafafa !important;
+}
+
+.method-selector .ant-select-selection-item {
+  line-height: 38px !important;
+}
+
+.method-selector.method-get .ant-select-selector {
+  color: var(--method-get) !important;
+}
+
+.method-selector.method-post .ant-select-selector {
+  color: var(--method-post) !important;
+}
+
+.method-selector.method-put .ant-select-selector {
+  color: var(--method-put) !important;
+}
+
+.method-selector.method-patch .ant-select-selector {
+  color: var(--method-patch) !important;
+}
+
+.method-selector.method-delete .ant-select-selector {
+  color: var(--method-delete) !important;
+}
+
+/* URL Input */
+.url-input {
+  flex: 1;
+}
+
+.url-input .ant-input {
+  height: 40px;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+
+.url-input .ant-input:focus,
+.url-input .ant-input:hover {
+  border-color: var(--postman-border-light);
+  box-shadow: none;
+}
+
+.url-input .ant-input::placeholder {
+  color: var(--postman-text-muted);
+}
+
+/* Send Button */
+.send-button {
+  height: 40px;
+  min-width: 100px;
+  border-radius: 0 4px 4px 0;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.send-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.send-button.method-get {
+  background: var(--method-get) !important;
+  border-color: var(--method-get) !important;
+}
+
+.send-button.method-post {
+  background: var(--method-post) !important;
+  border-color: var(--method-post) !important;
+  color: #333 !important;
+}
+
+.send-button.method-put {
+  background: var(--method-put) !important;
+  border-color: var(--method-put) !important;
+}
+
+.send-button.method-patch {
+  background: var(--method-patch) !important;
+  border-color: var(--method-patch) !important;
+}
+
+.send-button.method-delete {
+  background: var(--method-delete) !important;
+  border-color: var(--method-delete) !important;
+}
+
+/* Save Button */
+.save-dropdown-button {
+  height: 40px;
+  margin-left: 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.save-dropdown-button:hover {
+  border-color: var(--postman-orange);
+  color: var(--postman-orange);
+}
+
+/* ============================================
+   Request Tabs Section
+   ============================================ */
+.request-tabs-container {
+  padding: 0;
+}
+
+.request-tabs .ant-tabs-nav {
+  margin: 0;
+  padding: 0 16px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--postman-border-light);
+}
+
+.request-tabs .ant-tabs-tab {
+  padding: 12px 16px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--postman-text-muted);
+  transition: all 0.2s ease;
+}
+
+.request-tabs .ant-tabs-tab:hover {
+  color: var(--postman-text-dark);
+}
+
+.request-tabs .ant-tabs-tab-active {
+  color: var(--postman-text-dark);
+}
+
+.request-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--postman-text-dark);
+  font-weight: 600;
+}
+
+.request-tabs .ant-tabs-ink-bar {
+  background: var(--postman-orange);
+  height: 3px;
+}
+
+.request-tabs .ant-tabs-content-holder {
+  padding: 16px;
+}
+
+/* Tab Badge */
+.tab-badge {
+  background: var(--postman-green);
+  color: white;
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 10px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+
+/* ============================================
+   Key-Value Tables (Params, Headers, Form Data)
+   ============================================ */
+.kv-table {
+  margin-bottom: 12px;
+}
+
+.kv-table .ant-table {
+  background: transparent;
+  border: 1px solid var(--postman-border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.kv-table .ant-table-thead > tr > th {
+  background: #f9f9f9;
+  color: var(--postman-text-muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--postman-border-light);
+}
+
+.kv-table .ant-table-tbody > tr > td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.kv-table .ant-table-tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+.kv-table .ant-table-tbody > tr:hover > td {
+  background: #fafafa;
+}
+
+.kv-table .ant-input {
+  border: none;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 13px;
+}
+
+.kv-table .ant-input:focus {
+  box-shadow: none;
+  background: #fff;
+}
+
+.kv-table .ant-input::placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* Checkbox styling */
+.kv-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--postman-orange);
+}
+
+/* Delete button in table */
+.kv-delete-btn {
+  opacity: 0.4;
+  transition: opacity 0.2s ease;
+}
+
+.kv-delete-btn:hover {
+  opacity: 1;
+}
+
+/* Add Row Button */
+.add-row-btn {
+  border: 1px dashed var(--postman-border-light);
+  color: var(--postman-text-muted);
+  font-size: 13px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.add-row-btn:hover {
+  border-color: var(--postman-orange);
+  color: var(--postman-orange);
+}
+
+/* ============================================
+   Authorization Section
+   ============================================ */
+.auth-section {
+  display: flex;
+  gap: 24px;
+}
+
+.auth-type-list {
+  min-width: 150px;
+  padding-right: 24px;
+  border-right: 1px solid var(--postman-border-light);
+}
+
+.auth-type-list .ant-radio-wrapper {
+  display: flex;
+  padding: 10px 12px;
+  margin: 0;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.auth-type-list .ant-radio-wrapper:hover {
+  background: #f5f5f5;
+}
+
+.auth-type-list .ant-radio-wrapper-checked {
+  background: #fff7e6;
+}
+
+.auth-content {
+  flex: 1;
+}
+
+.auth-empty {
+  padding: 48px;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px dashed var(--postman-border-light);
+}
+
+.auth-form-item {
+  margin-bottom: 16px;
+}
+
+.auth-form-item label {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--postman-text-muted);
+  margin-bottom: 6px;
+}
+
+.auth-form-item .ant-input,
+.auth-form-item .ant-input-password,
+.auth-form-item .ant-select {
+  border-radius: 4px;
+}
+
+/* ============================================
+   Body Section
+   ============================================ */
+.body-type-selector {
+  margin-bottom: 16px;
+}
+
+.body-type-selector .ant-radio-button-wrapper {
+  border-radius: 0;
+  font-size: 13px;
+  padding: 4px 16px;
+  height: 32px;
+  line-height: 24px;
+}
+
+.body-type-selector .ant-radio-button-wrapper:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.body-type-selector .ant-radio-button-wrapper:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.body-type-selector .ant-radio-button-wrapper-checked {
+  background: var(--postman-orange);
+  border-color: var(--postman-orange);
+  color: white;
+}
+
+.body-type-selector .ant-radio-button-wrapper-checked:hover {
+  background: var(--postman-orange-hover);
+  border-color: var(--postman-orange-hover);
+  color: white;
+}
+
+.body-empty {
+  padding: 48px;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px dashed var(--postman-border-light);
+}
+
+/* Raw Body Editor */
+.raw-body-container {
+  border: 1px solid var(--postman-border-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.raw-body-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f5f5f5;
+  border-bottom: 1px solid var(--postman-border-light);
+}
+
+.raw-body-editor {
+  font-family: 'Fira Code', 'Monaco', 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  border: none !important;
+  border-radius: 0 !important;
+  resize: none;
+}
+
+.raw-body-editor:focus {
+  box-shadow: none !important;
+}
+
+/* Binary Upload */
+.binary-upload {
+  padding: 48px;
+  text-align: center;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 2px dashed var(--postman-border-light);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.binary-upload:hover {
+  border-color: var(--postman-orange);
+  background: #fff7e6;
+}
+
+/* ============================================
+   Response Card
+   ============================================ */
+.response-card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: var(--postman-shadow-sm);
+  border: 1px solid var(--postman-border-light);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.response-card .ant-card-body {
+  padding: 0;
+}
+
+/* Response Header */
+.response-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--postman-border-light);
+}
+
+.response-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--postman-text-dark);
+  margin: 0;
+}
+
+.response-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.response-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.response-meta-item .anticon {
+  font-size: 14px;
+}
+
+/* Status Badge */
+.status-badge {
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.status-badge.status-2xx {
+  background: #e6ffed;
+  color: var(--postman-green);
+}
+
+.status-badge.status-3xx {
+  background: #e6f7ff;
+  color: var(--postman-blue);
+}
+
+.status-badge.status-4xx {
+  background: #fff7e6;
+  color: var(--postman-yellow);
+}
+
+.status-badge.status-5xx {
+  background: #fff1f0;
+  color: var(--postman-red);
+}
+
+/* Response Empty State */
+.response-empty {
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.response-empty-icon {
+  font-size: 64px;
+  color: #e0e0e0;
+  margin-bottom: 16px;
+}
+
+.response-empty-text {
+  color: var(--postman-text-muted);
+  font-size: 14px;
+}
+
+/* Response Loading */
+.response-loading {
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.response-loading .ant-spin {
+  margin-bottom: 16px;
+}
+
+/* Response Tabs */
+.response-tabs .ant-tabs-nav {
+  margin: 0;
+  padding: 0 16px;
+  background: #fafafa;
+}
+
+.response-tabs .ant-tabs-tab {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.response-tabs .ant-tabs-ink-bar {
+  background: var(--postman-orange);
+}
+
+.response-tabs .ant-tabs-content-holder {
+  padding: 0;
+}
+
+/* Response Body */
+.response-body-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border-bottom: 1px solid var(--postman-border-light);
+}
+
+.response-body-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.response-body-actions .ant-btn {
+  font-size: 12px;
+}
+
+/* Response Code Block */
+.response-code {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px;
+  margin: 0;
+  overflow: auto;
+  max-height: 400px;
+  font-family: 'Fira Code', 'Monaco', 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 0;
+}
+
+/* JSON Syntax Highlighting (basic) */
+.response-code .json-key {
+  color: #9cdcfe;
+}
+
+.response-code .json-string {
+  color: #ce9178;
+}
+
+.response-code .json-number {
+  color: #b5cea8;
+}
+
+.response-code .json-boolean {
+  color: #569cd6;
+}
+
+/* Response Headers Table */
+.response-headers-table .ant-table {
+  border: none;
+}
+
+.response-headers-table .ant-table-thead > tr > th {
+  background: #f9f9f9;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--postman-text-muted);
+}
+
+.response-headers-table .ant-table-tbody > tr > td {
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+.response-headers-table .header-key {
+  font-family: 'Fira Code', monospace;
+  color: var(--postman-blue);
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+/* Test Results Empty */
+.test-results-empty {
+  padding: 48px;
+  text-align: center;
+  background: #fafafa;
+  margin: 16px;
+  border-radius: 8px;
+}
+
+/* ============================================
+   Footer Actions
+   ============================================ */
+.footer-actions {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: var(--postman-shadow-sm);
+  border: 1px solid var(--postman-border-light);
+  padding: 12px 16px;
+}
+
+.footer-actions .ant-btn-primary {
+  background: var(--postman-orange);
+  border-color: var(--postman-orange);
+}
+
+.footer-actions .ant-btn-primary:hover {
+  background: var(--postman-orange-hover);
+  border-color: var(--postman-orange-hover);
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media (max-width: 768px) {
+  .api-create-content {
+    padding: 12px;
+  }
+
+  .url-bar-container {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .method-selector {
+    min-width: 100px;
+  }
+
+  .url-input {
+    order: 3;
+    flex: 0 0 100%;
+  }
+
+  .url-input .ant-input {
+    border-radius: 4px;
+    border: 1px solid var(--postman-border-light);
+  }
+
+  .send-button {
+    border-radius: 4px;
+    flex: 1;
+  }
+
+  .save-dropdown-button {
+    margin-left: 0;
+  }
+
+  .auth-section {
+    flex-direction: column;
+  }
+
+  .auth-type-list {
+    border-right: none;
+    border-bottom: 1px solid var(--postman-border-light);
+    padding-right: 0;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .response-meta {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* ============================================
+   Ant Design Overrides
+   ============================================ */
+.api-create-page .ant-card {
+  border-radius: 8px;
+}
+
+.api-create-page .ant-btn {
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.api-create-page .ant-input {
+  border-radius: 4px;
+}
+
+.api-create-page .ant-select-selector {
+  border-radius: 4px !important;
+}
+
+.api-create-page .ant-tabs-tab {
+  transition: all 0.2s ease;
+}
+
+/* Tooltip styling */
+.api-create-page .ant-tooltip-inner {
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Badge styling */
+.api-create-page .ant-badge-count {
+  background: var(--postman-green);
+  font-size: 10px;
+  padding: 0 4px;
+  height: 16px;
+  line-height: 16px;
+  border-radius: 8px;
+}
+
+/* Dropdown menu */
+.api-create-page .ant-dropdown-menu {
+  border-radius: 6px;
+  box-shadow: var(--postman-shadow);
+}
+
+.api-create-page .ant-dropdown-menu-item {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.api-create-page .ant-dropdown-menu-item:hover {
+  background: #fff7e6;
+}

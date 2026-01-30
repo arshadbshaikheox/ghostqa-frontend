@@ -1,0 +1,810 @@
+/**
+ * Projects Page - Ultra Premium Enterprise Styles
+ * Sophisticated, modern, professional design
+ */
+
+/* ============================================
+   Design System Tokens
+   ============================================ */
+:root {
+  /* Premium Light Theme Palette */
+  --ent-bg-base: #f8fafc;
+  --ent-bg-card: #ffffff;
+  --ent-bg-elevated: #ffffff;
+  --ent-bg-subtle: #f1f5f9;
+  --ent-bg-muted: #e2e8f0;
+  --ent-bg-hover: #f8fafc;
+  --ent-bg-active: #e2e8f0;
+
+  /* Text Colors */
+  --ent-text-primary: #0f172a;
+  --ent-text-secondary: #475569;
+  --ent-text-muted: #94a3b8;
+  --ent-text-disabled: #cbd5e1;
+
+  /* Brand & Accent Colors */
+  --ent-brand-primary: #2563eb;
+  --ent-brand-primary-hover: #1d4ed8;
+  --ent-brand-primary-light: #eff6ff;
+  --ent-brand-primary-subtle: #dbeafe;
+
+  /* Semantic Colors */
+  --ent-success: #059669;
+  --ent-success-light: #ecfdf5;
+  --ent-success-subtle: #d1fae5;
+  --ent-warning: #d97706;
+  --ent-warning-light: #fffbeb;
+  --ent-warning-subtle: #fef3c7;
+  --ent-error: #dc2626;
+  --ent-error-light: #fef2f2;
+  --ent-error-subtle: #fee2e2;
+  --ent-info: #0891b2;
+  --ent-info-light: #ecfeff;
+  --ent-purple: #7c3aed;
+  --ent-purple-light: #f5f3ff;
+
+  /* Borders */
+  --ent-border: #e2e8f0;
+  --ent-border-light: #f1f5f9;
+  --ent-border-focus: #2563eb;
+
+  /* Premium Shadows */
+  --ent-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+  --ent-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --ent-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.03);
+  --ent-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.03);
+  --ent-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.03);
+  --ent-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --ent-shadow-card-hover: 0 8px 30px rgba(37, 99, 235, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+
+  /* Spacing Scale */
+  --ent-space-1: 4px;
+  --ent-space-2: 8px;
+  --ent-space-3: 12px;
+  --ent-space-4: 16px;
+  --ent-space-5: 20px;
+  --ent-space-6: 24px;
+  --ent-space-8: 32px;
+  --ent-space-10: 40px;
+  --ent-space-12: 48px;
+
+  /* Border Radius */
+  --ent-radius-sm: 6px;
+  --ent-radius-md: 8px;
+  --ent-radius-lg: 12px;
+  --ent-radius-xl: 16px;
+  --ent-radius-2xl: 20px;
+
+  /* Typography */
+  --ent-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ent-font-mono: 'JetBrains Mono', 'SF Mono', Monaco, monospace;
+}
+
+/* ============================================
+   Page Container
+   ============================================ */
+.projects-page {
+  padding: var(--ent-space-6) var(--ent-space-8);
+  min-height: calc(100vh - 64px);
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   Page Header Override
+   ============================================ */
+.projects-page .page-header {
+  margin-bottom: var(--ent-space-8);
+  padding-bottom: var(--ent-space-6);
+  border-bottom: 1px solid var(--ent-border-light);
+  position: relative;
+}
+
+.projects-page .page-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+  border-radius: 2px;
+}
+
+.projects-page .page-header .ant-typography {
+  margin: 0 !important;
+}
+
+.projects-page .page-header h1.ant-typography,
+.projects-page .page-header h2.ant-typography {
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  color: var(--ent-text-primary) !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.2 !important;
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.projects-page .page-header .ant-typography-secondary {
+  font-size: 16px !important;
+  color: var(--ent-text-muted) !important;
+  font-weight: 400 !important;
+  margin-top: var(--ent-space-2) !important;
+}
+
+/* Create Project Button - Premium */
+.projects-page .ant-btn-primary {
+  height: 48px;
+  padding: 0 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--ent-radius-lg);
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #60a5fa 100%);
+  border: none;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4), 0 2px 6px rgba(37, 99, 235, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-page .ant-btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.projects-page .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5), 0 4px 10px rgba(37, 99, 235, 0.3);
+  transform: translateY(-3px);
+}
+
+.projects-page .ant-btn-primary:hover::before {
+  left: 100%;
+}
+
+.projects-page .ant-btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.projects-page .ant-btn-primary .anticon {
+  font-size: 18px;
+}
+
+/* ============================================
+   Projects Grid
+   ============================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ent-space-6);
+  align-items: stretch;
+}
+
+/* ============================================
+   Project Card - Ultra Premium Design
+   ============================================ */
+.project-card {
+  background: var(--ent-bg-card);
+  border-radius: var(--ent-radius-2xl) !important;
+  border: 1px solid rgba(226, 232, 240, 0.6) !important;
+  overflow: visible !important;
+  box-shadow: var(--ent-shadow-card);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  height: 100%;
+  position: relative;
+}
+
+/* Gradient Border Effect on Hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+  border-radius: var(--ent-radius-2xl);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Inner white background to create border effect */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  background: #ffffff;
+  border-radius: calc(var(--ent-radius-2xl) - 2px);
+  z-index: -1;
+  transition: all 0.4s ease;
+}
+
+.project-card:hover {
+  box-shadow: var(--ent-shadow-card-hover);
+  transform: translateY(-8px);
+  border-color: transparent !important;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card .ant-card-body {
+  padding: var(--ent-space-6) !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Card Header */
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--ent-space-5);
+}
+
+/* Project Icon - Premium Gradient with Glow */
+.project-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--ent-radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(37, 99, 235, 0.35),
+    0 4px 8px rgba(124, 58, 237, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-icon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+  border-radius: inherit;
+}
+
+.project-card:hover .project-icon {
+  transform: scale(1.1) rotate(-5deg);
+  box-shadow:
+    0 12px 28px rgba(37, 99, 235, 0.45),
+    0 6px 12px rgba(124, 58, 237, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Card Actions */
+.project-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ent-space-2);
+}
+
+/* Environment Tag - Premium Pill Style */
+.project-card-actions .ant-tag {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card-actions .ant-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 50%);
+  border-radius: inherit;
+}
+
+.project-card-actions .ant-tag-green {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.3);
+}
+
+.project-card-actions .ant-tag-blue {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.project-card-actions .ant-tag-orange {
+  background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+}
+
+/* Config Button - Premium */
+.project-card .config-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ent-text-muted);
+  border-radius: var(--ent-radius-md);
+  border: 1px solid var(--ent-border-light);
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.project-card .config-button:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transform: rotate(90deg);
+}
+
+/* Project Name - Premium Typography */
+.project-name {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--ent-text-primary) !important;
+  margin: 0 0 var(--ent-space-2) 0 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .project-name {
+  color: var(--ent-brand-primary) !important;
+}
+
+/* Project Description */
+.project-description {
+  font-size: 14px !important;
+  color: var(--ent-text-secondary) !important;
+  line-height: 1.6 !important;
+  margin: 0 0 var(--ent-space-5) 0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 44px;
+}
+
+/* Project Meta - Premium Cards */
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ent-space-3);
+  padding-top: var(--ent-space-5);
+  border-top: 1px solid var(--ent-border-light);
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.project-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ent-space-3);
+  font-size: 13px;
+  color: var(--ent-text-secondary);
+  min-height: 28px;
+  padding: 8px 12px;
+  background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: var(--ent-radius-md);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  transition: all 0.3s ease;
+}
+
+.project-meta-item:hover {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-color: rgba(37, 99, 235, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.project-meta-item .anticon {
+  font-size: 16px;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-radius: var(--ent-radius-sm);
+  color: var(--ent-brand-primary);
+  transition: all 0.3s ease;
+}
+
+.project-meta-item:hover .anticon {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+.project-meta-item .ant-tag {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--ent-radius-sm);
+  border: none;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  color: #7c3aed;
+}
+
+.project-meta-item .ant-typography {
+  font-size: 13px !important;
+  line-height: 1.4;
+  color: var(--ent-text-secondary) !important;
+  font-weight: 500;
+}
+
+/* Project Stats - Premium Badges */
+.project-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--ent-space-4);
+  gap: var(--ent-space-3);
+  flex-shrink: 0;
+}
+
+.project-stat {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ent-space-2);
+  font-size: 12px;
+  color: var(--ent-text-secondary);
+  padding: 10px 14px;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: var(--ent-radius-lg);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-stat:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+  transform: translateY(-2px);
+}
+
+.project-stat:hover::before {
+  opacity: 1;
+}
+
+.project-stat .anticon {
+  font-size: 16px;
+  color: var(--ent-brand-primary);
+  transition: all 0.3s ease;
+}
+
+.project-stat:hover .anticon {
+  transform: scale(1.15);
+}
+
+.project-stat span {
+  font-weight: 600;
+  color: var(--ent-text-primary);
+}
+
+/* ============================================
+   Empty State - Premium
+   ============================================ */
+.projects-page .ant-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ent-space-12) var(--ent-space-8);
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: var(--ent-radius-2xl);
+  border: 2px dashed var(--ent-border);
+  margin-top: var(--ent-space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-page .ant-empty::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.03) 0%, transparent 50%);
+  animation: pulse-bg 4s ease-in-out infinite;
+}
+
+@keyframes pulse-bg {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.projects-page .ant-empty-image {
+  height: 100px;
+  margin-bottom: var(--ent-space-5);
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+}
+
+.projects-page .ant-empty-description {
+  font-size: 18px;
+  color: var(--ent-text-secondary);
+  font-weight: 500;
+  margin-bottom: var(--ent-space-5);
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   Modal - Ultra Premium Styling
+   ============================================ */
+.projects-page .ant-modal-content {
+  border-radius: var(--ent-radius-2xl);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.projects-page .ant-modal-header {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-bottom: 1px solid var(--ent-border-light);
+  padding: var(--ent-space-6) var(--ent-space-6);
+}
+
+.projects-page .ant-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ent-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.projects-page .ant-modal-body {
+  padding: var(--ent-space-6);
+}
+
+.projects-page .ant-modal-close {
+  top: var(--ent-space-5);
+  right: var(--ent-space-5);
+}
+
+/* Form Styling - Premium */
+.projects-page .ant-form-item-label > label {
+  font-weight: 600;
+  color: var(--ent-text-primary);
+  font-size: 14px;
+}
+
+.projects-page .ant-input,
+.projects-page .ant-input-affix-wrapper,
+.projects-page .ant-select-selector,
+.projects-page .ant-input-textarea textarea {
+  border-radius: var(--ent-radius-lg) !important;
+  border-color: var(--ent-border) !important;
+  transition: all 0.3s ease;
+  padding: 10px 14px !important;
+}
+
+.projects-page .ant-input-lg,
+.projects-page .ant-input-affix-wrapper-lg {
+  padding: 12px 16px !important;
+}
+
+.projects-page .ant-input:hover,
+.projects-page .ant-input-affix-wrapper:hover,
+.projects-page .ant-select-selector:hover {
+  border-color: var(--ent-brand-primary) !important;
+}
+
+.projects-page .ant-input:focus,
+.projects-page .ant-input-affix-wrapper:focus,
+.projects-page .ant-input-affix-wrapper-focused,
+.projects-page .ant-select-focused .ant-select-selector {
+  border-color: var(--ent-brand-primary) !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Credentials Section - Premium */
+.projects-page .ant-form-list > div > div {
+  background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--ent-border-light);
+  border-radius: var(--ent-radius-xl);
+  padding: var(--ent-space-5) !important;
+  margin-bottom: var(--ent-space-4);
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-page .ant-form-list > div > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #2563eb 0%, #7c3aed 100%);
+  border-radius: 4px 0 0 4px;
+}
+
+/* Add Role Button - Premium */
+.projects-page .ant-btn-dashed {
+  border-radius: var(--ent-radius-lg);
+  border: 2px dashed var(--ent-border);
+  color: var(--ent-text-secondary);
+  font-weight: 600;
+  height: 48px;
+  transition: all 0.3s ease;
+}
+
+.projects-page .ant-btn-dashed:hover {
+  border-color: var(--ent-brand-primary);
+  border-style: solid;
+  color: var(--ent-brand-primary);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 1400px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-page {
+    padding: var(--ent-space-4);
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--ent-space-4);
+  }
+
+  .project-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .project-name {
+    font-size: 16px !important;
+  }
+
+  .project-description {
+    font-size: 13px !important;
+    min-height: 40px;
+  }
+
+  .project-card .ant-card-body {
+    padding: var(--ent-space-5) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .projects-page {
+    padding: var(--ent-space-3);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card .ant-card-body {
+    padding: var(--ent-space-4) !important;
+  }
+
+  .project-stats {
+    flex-direction: column;
+    gap: var(--ent-space-2);
+  }
+
+  .project-stat {
+    width: 100%;
+  }
+}
+
+/* ============================================
+   Premium Animations
+   ============================================ */
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.project-card {
+  animation: card-appear 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.project-card:nth-child(1) { animation-delay: 0.05s; }
+.project-card:nth-child(2) { animation-delay: 0.1s; }
+.project-card:nth-child(3) { animation-delay: 0.15s; }
+.project-card:nth-child(4) { animation-delay: 0.2s; }
+.project-card:nth-child(5) { animation-delay: 0.25s; }
+.project-card:nth-child(6) { animation-delay: 0.3s; }
+.project-card:nth-child(7) { animation-delay: 0.35s; }
+.project-card:nth-child(8) { animation-delay: 0.4s; }
+
+/* Icon Pulse Animation */
+@keyframes icon-pulse {
+  0%, 100% { box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35), 0 4px 8px rgba(124, 58, 237, 0.2); }
+  50% { box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45), 0 6px 12px rgba(124, 58, 237, 0.3); }
+}
+
+.project-icon {
+  animation: icon-pulse 3s ease-in-out infinite;
+}
+
+/* Smooth scrolling */
+.projects-page {
+  scroll-behavior: smooth;
+}
